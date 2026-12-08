@@ -1,87 +1,74 @@
-## Clash Meta for Android
+# Clash Meta Alpha (3D Earth × Liquid Glass UI)
 
-A Graphical user interface of [Clash.Meta](https://github.com/MetaCubeX/Clash.Meta) for Android
+基于 [MetaCubeX/ClashMetaForAndroid](https://github.com/MetaCubeX/ClashMetaForAndroid) 二次开发的 Android 客户端，完整保留 **Mihomo (Clash.Meta)** 底层内核与 VPN 服务能力，将界面全面重构为 **OpenGL ES 2K 3D 卫星地球 + Apple Liquid Glass（液态玻璃）** 现代视觉体验。
 
-### Feature
+> 采用 `alpha` 变体包名（`com.github.metacubex.clash.alpha`），桌面显示为 **Clash Meta Alpha**，可与官方版 **Clash Meta** 在同一台手机上完美共存。
 
-Feature of [Clash.Meta](https://github.com/MetaCubeX/Clash.Meta)
+## 界面预览
 
-[<img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png"
-     alt="Get it on F-Droid"
-     height="80">](https://f-droid.org/packages/com.github.metacubex.clash.meta/)
+| 概览（3D 卫星地球 & 实时速率） | 代理（策略组与节点测速） | 配置（订阅流量管理） | 设置（外观与核心网络） |
+| :---: | :---: | :---: | :---: |
+| <img src="readme-image/overview.jpg" width="210" alt="概览页" /> | <img src="readme-image/proxy.jpg" width="210" alt="代理页" /> | <img src="readme-image/profiles.jpg" width="210" alt="配置页" /> | <img src="readme-image/settings.jpg" width="210" alt="设置页" /> |
 
-### Requirement
+## 核心特性
 
-- Android 5.0+ (minimum)
-- Android 7.0+ (recommend)
-- `armeabi-v7a` , `arm64-v8a`, `x86` or `x86_64` Architecture
+- **原生 OpenGL ES 3D 卫星地球（100% 离线、零地图 SDK 依赖）**
+  - 内置 **NASA 2K Blue Marble（浅色地形）** 与 **Black Marble（暗夜城市灯光）** 纹理，随深浅色主题平滑渐变；
+  - 物理菲涅尔大气蓝光光晕、阻尼惯性拖拽旋转、双指缩放、距离自适应镜头（跨洋节点自动拉远同框）；
+  - 3D 空间渐变大圆光弧、实时流动数据包与地球表面浮动城市标签，支持直接点击地球节点信标切换出口。
+- **Apple Liquid Glass 风格 Jetpack Compose 重构**
+  - 四 Tab 悬浮液态玻璃胶囊底栏（**概览 / 代理 / 配置 / 设置**），告别反复返回的长菜单层级；
+  - 概览页内置可折叠磨砂玻璃仪表盘、实时上下行 Bezier 速率波形与 `规则 / 全局 / 直连` 分段控制器；
+  - 代理页支持即时搜索、延迟排序、单/双列切换、语义化延迟徽章与一键测速；
+  - 配置页采用卡片式订阅流量条与快捷操作胶囊；设置页采用 iOS 分组圆角卡片并完整打通原版网络/分应用代理/覆写/Meta 特性。
+- **完整继承 Mihomo 内核能力**
+  - 未修改 `core/` 与 `service/` 核心代理与 TUN 逻辑，支持 VLESS、Reality、Hysteria2、TUIC、Trojan、Shadowsocks、WireGuard 等全协议。
 
-### Build
+## 下载安装
 
-1. Update submodules
+前往本仓库的 **Releases** 页面下载最新 APK：
+
+- 绝大多数现代 Android 手机推荐下载 `*-arm64-v8a-*.apk`；
+- 不确定设备架构时可下载 `*-universal-*.apk`。
+
+## 系统要求
+
+- Android 5.0+（推荐 Android 10+）
+- 支持 `arm64-v8a`、`armeabi-v7a`、`x86`、`x86_64` 架构
+
+## 本地编译
+
+1. 拉取代码及子模块：
 
    ```bash
-   git submodule update --init --recursive
+   git clone --recurse-submodules https://github.com/ellis-li-lhc/ClashMetaForAndroid-Alpha.git
    ```
 
-2. Install **OpenJDK 11**, **Android SDK**, **CMake** and **Golang**
+2. 准备环境：**JDK 17 或 21**、**Android SDK 35**、**NDK `29.0.14206865`**、**CMake `3.22.1`**、**Go 1.26**。
 
-3. Create `local.properties` in project root with
+3. 在项目根目录创建 `local.properties`：
 
    ```properties
    sdk.dir=/path/to/android-sdk
+   # 可选：开发阶段仅编译单一架构以加速构建（发全架构 Release 时删除此行）
+   abi.filters=arm64-v8a
    ```
 
-4. (Optional) Custom app package name. Add the following configuration to `local.properties`.
+4. （可选）如需正式签名，创建 `signing.properties` 并放置 `release.keystore` 于项目根目录：
 
    ```properties
-   # config your ownn applicationId, or it will be 'com.github.metacubex.clash'
-   custom.application.id=com.my.compile.clash
-   # remove application id suffix, or the applicaion id will be 'com.github.metacubex.clash.alpha'
-   remove.suffix=true
-
-5. Create `signing.properties` in project root with
-
-   ```properties
-   keystore.path=/path/to/keystore/file
-   keystore.password=<key store password>
+   keystore.password=<store password>
    key.alias=<key alias>
    key.password=<key password>
    ```
 
-6. Build
+5. 构建 APK：
 
    ```bash
    ./gradlew app:assembleAlphaRelease
    ```
 
-### Automation
+## 致谢与开源协议
 
-APP package name is `com.github.metacubex.clash.meta`
-
-- Toggle Clash.Meta service status
-  - Send intent to activity `com.github.kr328.clash.ExternalControlActivity` with action `com.github.metacubex.clash.meta.action.TOGGLE_CLASH`
-- Start Clash.Meta service
-  - Send intent to activity `com.github.kr328.clash.ExternalControlActivity` with action `com.github.metacubex.clash.meta.action.START_CLASH`
-- Stop Clash.Meta service
-  - Send intent to activity `com.github.kr328.clash.ExternalControlActivity` with action `com.github.metacubex.clash.meta.action.STOP_CLASH`
-- Import a profile
-  - URL Scheme `clash://install-config?url=<encoded URI>` or `clashmeta://install-config?url=<encoded URI>`
-
-### Contribution and Project Maintenance
-
-#### Meta Kernel
-
-- CMFA uses the kernel from `android-real` branch under `MetaCubeX/Clash.Meta`, which is a merge of the main `Alpha` branch and `android-open`.
-  - If you want to contribute to the kernel, make PRs to `Alpha` branch of the Meta kernel repository.
-  - If you want to contribute Android-specific patches to the kernel, make PRs to  `android-open` branch of the Meta kernel repository.
-
-#### Maintenance
-
-- When `MetaCubeX/Clash.Meta` kernel is updated to a new version, the `Update Dependencies` actions in this repo will be triggered automatically.
-  - It will pull the new version of the meta kernel, update all the golang dependencies, and create a PR without manual intervention.
-  - If there is any compile error in PR, you need to fix it before merging. Alternatively, you may merge the PR directly.
-- Manually triggering `Build Pre-Release` actions will compile and publish a `PreRelease` version.
-- Manually triggering `Build Release` actions will compile, tag and publish a `Release` version.
-  - You must fill the blank `Release Tag` with the tag you want to release in the format of `v1.2.3`.
-  - `versionName` and `versionCode` in `build.gradle.kts` will be automatically bumped to the tag you filled above.
+- 本项目基于 [MetaCubeX/ClashMetaForAndroid](https://github.com/MetaCubeX/ClashMetaForAndroid)（原 [Kr328/ClashForAndroid](https://github.com/Kr328/ClashForAndroid)）与 [MetaCubeX/mihomo](https://github.com/MetaCubeX/mihomo) 修改，遵循 **GNU General Public License v3.0 (GPL-3.0)** 开源协议，详见 [LICENSE](LICENSE) 与 [NOTICE](NOTICE)。
+- 3D 地球昼/夜 2K 卫星贴图源自 **NASA Visible Earth (Blue Marble & Black Marble)**，属于 Public Domain（公有领域）。

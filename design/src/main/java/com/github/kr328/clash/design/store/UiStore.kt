@@ -78,6 +78,11 @@ class UiStore(context: Context) {
         defaultValue = false,
     )
 
+    var earthMultiHopVisual: Boolean by store.boolean(
+        key = "earth_multi_hop_visual",
+        defaultValue = false,
+    )
+
     companion object {
         private const val PREFERENCE_NAME = "ui"
 
