@@ -1,5 +1,7 @@
 # Clash Meta Alpha (3D Earth × Liquid Glass UI)
 
+**简体中文** | [English](README_EN.md)
+
 [![Release](https://img.shields.io/github/v/release/ellis-li-lhc/ClashMetaForAndroid-Alpha?label=Release&color=007AFF)](https://github.com/ellis-li-lhc/ClashMetaForAndroid-Alpha/releases/latest)
 [![License](https://img.shields.io/badge/License-GPL--3.0-green.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Android%205.0%2B-34C759.svg)](https://github.com/ellis-li-lhc/ClashMetaForAndroid-Alpha/releases/latest)
@@ -40,8 +42,9 @@
   - 概览页内置可折叠磨砂玻璃仪表盘、实时上下行 Bezier 速率波形与 `规则 / 全局 / 直连` 分段控制器；
   - 代理页支持即时搜索、延迟排序、单/双列切换、语义化延迟徽章与一键测速；
   - 配置页采用卡片式订阅流量条与快捷操作胶囊；设置页采用 iOS 分组圆角卡片并完整打通原版网络/分应用代理/覆写/Meta 特性。
-- **完整继承 Mihomo 内核能力**
-  - 未修改 `core/` 与 `service/` 核心代理与 TUN 逻辑，支持 VLESS、Reality、Hysteria2、TUIC、Trojan、Shadowsocks、WireGuard 等全协议。
+- **完整继承 Mihomo 内核能力与透明构建**
+  - 零修改 `core/` 与 `service/` 核心代理与 TUN 逻辑，支持 VLESS、Reality、Hysteria2、TUIC、Trojan、Shadowsocks、WireGuard 等全协议；
+  - 全部 Release APK 均通过 GitHub Actions 云端公开构建，源码与构建日志完全可审计。
 
 ## 下载安装
 

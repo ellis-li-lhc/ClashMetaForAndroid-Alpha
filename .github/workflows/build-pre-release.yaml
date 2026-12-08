@@ -6,6 +6,7 @@ on:
       - main
     paths-ignore:
       - 'README.md'
+      - 'README_EN.md'
       - 'readme-image/**'
 
 permissions:
