@@ -6,9 +6,24 @@
 
 ## 界面预览
 
-| 概览（3D 卫星地球 & 实时速率） | 代理（策略组与节点测速） | 配置（订阅流量管理） | 设置（外观与核心网络） |
-| :---: | :---: | :---: | :---: |
-| <img src="readme-image/overview.jpg" width="210" alt="概览页" /> | <img src="readme-image/proxy.jpg" width="210" alt="代理页" /> | <img src="readme-image/profiles.jpg" width="210" alt="配置页" /> | <img src="readme-image/settings.jpg" width="210" alt="设置页" /> |
+<table>
+  <thead>
+    <tr>
+      <th align="center" width="25%">概览（3D 地球）</th>
+      <th align="center" width="25%">代理（节点测速）</th>
+      <th align="center" width="25%">配置（订阅管理）</th>
+      <th align="center" width="25%">设置（核心网络）</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center" width="25%"><img src="readme-image/overview.jpg" width="100%" alt="概览页" /></td>
+      <td align="center" width="25%"><img src="readme-image/proxy.jpg" width="100%" alt="代理页" /></td>
+      <td align="center" width="25%"><img src="readme-image/profiles.jpg" width="100%" alt="配置页" /></td>
+      <td align="center" width="25%"><img src="readme-image/settings.jpg" width="100%" alt="设置页" /></td>
+    </tr>
+  </tbody>
+</table>
 
 ## 核心特性
 
