@@ -1,5 +1,9 @@
 # Clash Meta Alpha (3D Earth × Liquid Glass UI)
 
+[![Release](https://img.shields.io/github/v/release/ellis-li-lhc/ClashMetaForAndroid-Alpha?label=Release&color=007AFF)](https://github.com/ellis-li-lhc/ClashMetaForAndroid-Alpha/releases/latest)
+[![License](https://img.shields.io/badge/License-GPL--3.0-green.svg)](LICENSE)
+[![Platform](https://img.shields.io/badge/Platform-Android%205.0%2B-34C759.svg)](https://github.com/ellis-li-lhc/ClashMetaForAndroid-Alpha/releases/latest)
+
 基于 [MetaCubeX/ClashMetaForAndroid](https://github.com/MetaCubeX/ClashMetaForAndroid) 二次开发的 Android 客户端，完整保留 **Mihomo (Clash.Meta)** 底层内核与 VPN 服务能力，将界面全面重构为 **OpenGL ES 2K 3D 卫星地球 + Apple Liquid Glass（液态玻璃）** 现代视觉体验。
 
 > 采用 `alpha` 变体包名（`com.github.metacubex.clash.alpha`），桌面显示为 **Clash Meta Alpha**，可与官方版 **Clash Meta** 在同一台手机上完美共存。
@@ -41,10 +45,10 @@
 
 ## 下载安装
 
-前往本仓库的 **Releases** 页面下载最新 APK：
+前往 [Releases 页面（最新版直达）](https://github.com/ellis-li-lhc/ClashMetaForAndroid-Alpha/releases/latest) 下载对应架构的 APK：
 
-- 绝大多数现代 Android 手机推荐下载 `*-arm64-v8a-*.apk`；
-- 不确定设备架构时可下载 `*-universal-*.apk`。
+- 绝大多数现代 Android 手机推荐下载 `*-arm64-v8a-release.apk`；
+- 不确定设备架构时可下载 `*-universal-release.apk`。
 
 ## 系统要求
 
