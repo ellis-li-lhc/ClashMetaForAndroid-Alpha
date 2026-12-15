@@ -57,8 +57,17 @@ dependencies {
 }
 
 afterEvaluate {
-    tasks.withType(GolangBuildTask::class.java).forEach {
-        it.inputs.dir(golangSource)
+    // The plugin appends the Go debug tag directly to the command for debuggable Android builds.
+    val goDebug = providers.gradleProperty("goDebug").orNull.toBoolean()
+    tasks.withType<GolangBuildTask>().configureEach {
+        inputs.dir(golangSource)
+        val command = commandLine.toMutableList()
+        val tagIndex = command.indexOf("-tags")
+        if (!goDebug && tagIndex >= 0) {
+            command[tagIndex + 1] = command[tagIndex + 1].split(',').filterNot { it == "debug" }.joinToString(",")
+            commandLine(command)
+        }
+        inputs.property("goDebug", goDebug)
     }
 }
 
